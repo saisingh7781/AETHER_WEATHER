@@ -1,0 +1,51 @@
+:root{--bg:#060818;--glass:rgba(22,28,60,.55);--line:rgba(140,160,255,.22);--text:#eef1ff;--muted:#9aa3c7;--accent:#4de8ff;--accent2:#8b6cff}
+body[data-sky=sun]{--accent:#ffc857;--accent2:#ff6b8b}
+body[data-sky=rain]{--accent:#4db8ff;--accent2:#5b6cff}
+body[data-sky=storm]{--accent:#c38bff;--accent2:#ffd84d}
+body[data-sky=snow]{--accent:#d8f6ff;--accent2:#7aa8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--accent2) 35%,transparent),transparent 55%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.55}
+.app{width:min(1040px,92%);margin:auto;padding:24px 0}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo,h1,h2,strong,dd{font-family:"Chakra Petch",sans-serif}
+.logo{font-weight:700;font-size:1.2rem}
+.live{color:var(--muted);font-size:.85rem}
+.live::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#3dffa8;box-shadow:0 0 12px #3dffa8}
+h1{text-align:center;font-size:clamp(2rem,6vw,3.6rem);margin:56px 0 28px}
+h2{font-size:1.4rem;margin-bottom:8px}
+form{display:flex;gap:8px;max-width:620px;margin:auto;padding:8px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px)}
+form:focus-within{border-color:var(--accent);box-shadow:0 0 32px color-mix(in srgb,var(--accent) 30%,transparent)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:var(--glass);padding:8px 18px}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+form button{border:0;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#060818;font-weight:600;padding:12px 26px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+#status{text-align:center;min-height:1.5em;margin:20px 0;color:var(--muted)}
+#status.error{color:#ff7d8f}#status.success{color:#3dffa8}
+.panel{padding:32px;border:1px solid var(--line);border-radius:28px;background:var(--glass);backdrop-filter:blur(18px)}
+#empty{text-align:center;color:var(--muted)}
+.current{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+#place{font-size:clamp(1.8rem,5vw,2.8rem)}
+.muted{color:var(--muted)}
+#condition{margin-top:28px;font-size:1.5rem;color:var(--accent)}
+.orbit{position:relative;width:250px;aspect-ratio:1;display:grid;place-content:center;justify-items:center;margin:auto}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent);border-bottom-color:var(--accent2);animation:spin 12s linear infinite}
+.orbit::after{inset:14px;border:1px dashed var(--line);animation-direction:reverse;animation-duration:40s}
+#icon svg{width:80px;height:80px}
+#temp{font-size:3.6rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 40px}
+dl div{padding:18px;border-left:3px solid var(--accent);background:var(--glass);border-radius:4px 16px 16px 4px}
+dt{color:var(--muted);font-size:.85rem}dd{font-size:1.6rem}
+#forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.day{text-align:center;padding:18px 10px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.day svg{width:56px;height:56px;margin:10px 0}
+.day small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:56px}
+a{color:var(--accent)}
+@media(max-width:700px){dl{grid-template-columns:repeat(2,1fr)}#forecast{grid-template-columns:repeat(2,1fr)}.day{border-radius:24px}.panel{padding:22px}}
+@media(prefers-reduced-motion:reduce){.orbit::before,.orbit::after{animation:none}}
