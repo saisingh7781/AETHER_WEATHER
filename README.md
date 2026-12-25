@@ -51,11 +51,11 @@ It was built as **Project 04** of the InternCircle Fullstack Web Development int
 
 | Desktop dashboard | City search |
 |:---:|:---:|
-| ![Desktop dashboard](screenshots/dashboard.png) | ![City search](screenshots/search.png) |
+| ![Desktop dashboard](dashboard.png) | ![City search](search.png) |
 
 | Mobile view | Error state |
 |:---:|:---:|
-| <img src="screenshots/mobile.png" width="260" alt="Mobile view"> | <img src="screenshots/error.png" width="420" alt="City not found error"> |
+| <img src="mobile.png" width="260" alt="Mobile view"> | <img src="error.png" width="420" alt="City not found error"> |
 
 ## ⚙ How it works
 ```mermaid
