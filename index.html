@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060818">
+<title>Aether Weather | Live Weather Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header><span class="logo">Aether Weather</span><span class="live">Live data</span></header>
+  <h1>Read the sky in real time</h1>
+  <form id="search-form" novalidate>
+    <input id="city-input" list="suggestions" placeholder="Search any city" aria-label="City name" autocomplete="off" maxlength="100">
+    <datalist id="suggestions"></datalist>
+    <button id="search-btn">Search</button>
+  </form>
+  <div class="chips">
+    <button type="button">Chennai</button><button type="button">Mumbai</button><button type="button">London</button><button type="button">Tokyo</button><button type="button">New York</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="empty" class="panel">Search for a city or pick one above to see its current weather and five-day forecast.</p>
+  <section id="dashboard" hidden>
+    <article class="panel current">
+      <div><h2 id="place"></h2><p id="time" class="muted"></p><p id="condition"></p></div>
+      <div class="orbit"><div id="icon"></div><strong id="temp"></strong></div>
+    </article>
+    <dl id="details"></dl>
+    <h2>5-day forecast</h2>
+    <div id="forecast"></div>
+  </section>
+  <footer>Data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Designed and developed by Sairathnam J.</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
